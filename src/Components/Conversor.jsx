@@ -9,14 +9,13 @@ function ConversorDeMoedas() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const accessKey = 'a6b2a400d34ff5facce79c3152093cbc'; // Use a chave correta aqui
 
   useEffect(() => {
     const fetchMoedas = async () => {
       try {
-        const response = await fetch(`http://api.exchangeratesapi.io/v1/latest?access_key=${accessKey}&format=1`);
+        const response = await fetch('https://api.frankfurter.app/latest');
         const data = await response.json();
-        setMoedas([...Object.keys(data.rates)]);
+        setMoedas([data.base, ...Object.keys(data.rates)]);
       } catch (error) {
         console.error('Erro ao buscar moedas:', error);
         setError('Erro ao buscar moedas. Tente novamente mais tarde.');
@@ -30,7 +29,7 @@ function ConversorDeMoedas() {
     try {
       setLoading(true);
       setError('');
-      const response = await fetch(`http://api.exchangeratesapi.io/v1/latest?access_key=${accessKey}&base=${deMoeda}&symbols=${paraMoeda}&format=1`);
+      const response = await fetch(`https://api.frankfurter.app/latest?from=${deMoeda}&to=${paraMoeda}`);
       const data = await response.json();
       
       console.log('Dados da API:', data); // Log para depuração
